@@ -1,0 +1,58 @@
+include /etc/sway/config.d/*
+xwayland disable
+
+# monitors
+
+output WL-1 mode 1920x1080 pos 0 0 bg ~/.config/sway/wallpaper.png fill
+
+# defs
+
+set $mod Menu
+
+set $menu bemenu-run -CTib -p ">" -fn -l 5 --scrollbar autohide --scb "#242424" --scf "#f62b5a" --ab "#242424" --af "#f62b5a" --tb "#242424" --tf "#f62b5a" --cb "#121212" --cf "#e3c401" --hb "#121212" --hf "#e3c401" --nb "#242424" --nf "#f62b5a" | xargs swaymsg exec 
+set $term foot
+
+# common
+
+bindsym $mod+q kill
+bindsym $mod+Shift+c reload
+
+# execs
+
+bindsym $mod+Shift+e exec swaynag -t warning -e bottom -m "Exit sway?" -b "Yes" "swaymsg exit"
+bindsym $mod+Return exec $term
+bindsym $mod+d exec $menu
+
+# movement
+
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+# workspaces
+
+bindsym $mod+1 workspace 1
+bindsym $mod+2 workspace 2
+bindsym $mod+3 workspace 3
+bindsym $mod+4 workspace 4
+
+bindsym $mod+Shift+1 move container to workspace 1
+bindsym $mod+Shift+2 move container to workspace 2
+bindsym $mod+Shift+3 move container to workspace 3
+bindsym $mod+Shift+4 move container to workspace 4
+
+# title
+
+default_border pixel
+default_floating_border pixel
+hide_edge_borders smart
+
+# bar
+exec waybar
+
